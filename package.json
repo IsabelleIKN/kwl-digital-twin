@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "jpeg-js": "^0.4.4",
+    "playwright": "^1.66.0",
+    "three": "^0.187.0"
+  },
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080 --bind 127.0.0.1"
+  }
+}
