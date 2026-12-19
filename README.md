@@ -31,3 +31,7 @@ Run `node review/motion.mjs` to test the controls, folding wall, obstruction han
 ## GitHub Pages
 
 After pushing changes to main, run `bash publish.sh` from a clean checkout of that commit. This reinstalls dependencies and publishes the runtime to the gh-pages branch.
+
+## Touch controls
+
+Drag the lower-left joystick to walk. Swipe on the scene with your other thumb to look around. Tap the map icon to toggle the plan, or use the on-screen buttons by doors and inside the double classroom. Run `node review/touch.mjs` with the local server running for the Chrome touch test.

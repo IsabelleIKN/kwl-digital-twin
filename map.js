@@ -2,12 +2,25 @@
 export function liveMap(image){
  const card=document.createElement('aside')
  card.hidden=true
- card.innerHTML='<header><b></b><span>M &nbsp; Close map</span></header><canvas width="1180" height="656"></canvas>'
- document.body.append(card)
+ card.innerHTML='<header><b></b><span>M &nbsp; Sluiten</span></header><canvas width="1180" height="656"></canvas>'
+ const toggle=document.createElement('button')
+ toggle.id='mapToggle'
+ card.id='floorPlan'
+ toggle.setAttribute('aria-controls',card.id)
+ function show(open){
+  card.hidden=!open
+  toggle.setAttribute('aria-expanded',String(open))
+  toggle.setAttribute('aria-label',open?'Kaart sluiten':'Kaart openen')
+  const icon=open?'M5 5L19 19M19 5L5 19':'M2 5L9 2L15 5L22 2V19L15 22L9 19L2 22ZM9 2V19M15 5V22'
+  toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon+'"/></svg>'
+ }
+ toggle.onclick=()=>show(card.hidden)
+ show(false)
+ document.body.append(card,toggle)
  const ctx=card.querySelector('canvas').getContext('2d')
  addEventListener('keydown',e=>{
- if(e.code==='KeyM'&&!e.repeat)card.hidden=!card.hidden
- if(e.code==='Escape')card.hidden=true
+ if(e.code==='KeyM'&&!e.repeat)show(card.hidden)
+ if(e.code==='Escape')show(false)
  })
  return (x,z,base,yaw)=>{
  if(card.hidden||!image.image)return

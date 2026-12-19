@@ -11,3 +11,5 @@ node_modules/
 !/review/shots.mjs
 .env
 .env.*
+
+!/review/touch.mjs
