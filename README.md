@@ -1,5 +1,7 @@
 # Koningin Wilhelminalaan walkthrough
 
+[Play the live walkthrough](https://isabelleikn.github.io/kwl-digital-twin/)
+
 Run `npm ci` and `npm start` with Node.js and Python 3 installed. Open [the walkthrough](http://127.0.0.1:8080/) in a WebGL 2 browser. Click to look around. WASD moves, Shift speeds up, arrow keys move or turn, M toggles the live floor plan and Escape releases the mouse.
 
 ## Layout
@@ -25,3 +27,7 @@ Run `node review/people.mjs` to simulate 150 seconds of second-floor pedestrian 
 Use E at a doorway or click the door prompt with the mouse released. Pedestrians open doors on their planned paths and close them after passing. Inside [W2.05 / W2.06](http://127.0.0.1:8080/?floor=2&x=18.41&z=9.56&a=3.78&p=-.125), use F or the folding wall button. Press again to reverse the motor. Keep clear of the track. Occupants pause the mechanism until the path clears. Reloading resets the doors and wall to open.
 
 Run `node review/motion.mjs` to test the controls, folding wall, obstruction handling and pedestrian navigation with the rooms separated.
+
+## GitHub Pages
+
+After pushing changes to main, run `bash publish.sh` from a clean checkout of that commit. This reinstalls dependencies and publishes the runtime to the gh-pages branch.
