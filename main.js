@@ -183,12 +183,18 @@ let base=params.get('floor')==='1'?0:rise
 base=elevation(x,z,base)
 let yaw=+(new URLSearchParams(location.search).get('a')??1.607),pitch=+(params.get('p')??-.085),vx=0,vz=0,last=0,keys={},drag=false
 const el=renderer.domElement,hint=document.querySelector('#hint')
-hint.textContent='Klik om rond te kijken · WASD lopen · E deur · F vouwwand · M kaart · Esc muis vrij'
+import {touchInput} from './touch.js'
+function turn(dx,dy){
+ yaw-=dx
+ pitch=T.MathUtils.clamp(pitch-dy,-1.47,1.47)
+}
+const stick=touchInput(el,turn)
+hint.textContent=document.body.classList.contains('touch')?'Joystick om te lopen':'Klik om rond te kijken · WASD lopen · E deur · F vouwwand · M kaart · Esc muis vrij'
 onkeydown=e=>{keys[e.code]=true;hint.style.opacity=0};onkeyup=e=>keys[e.code]=false
 onblur=()=>{keys={};drag=false}
-el.onpointerdown=e=>{drag=true;hint.style.opacity=0;if(e.pointerType==='mouse')el.requestPointerLock()?.catch(()=>{})}
-onpointerup=()=>drag=false
-onpointermove=e=>{if(document.pointerLockElement||drag){yaw-=e.movementX*.00235;pitch=T.MathUtils.clamp(pitch-e.movementY*.00235,-1.47,1.47)}}
+el.onpointerdown=e=>{if(e.pointerType==='mouse'){drag=true;hint.style.opacity=0;el.requestPointerLock?.()?.catch(()=>{})}}
+onpointerup=e=>{if(e.pointerType==='mouse')drag=false}
+onpointermove=e=>{if(e.pointerType==='mouse'&&(document.pointerLockElement||drag))turn(e.movementX*.00235,e.movementY*.00235)}
 export function clear(x,z,y=0,r=.21,planning=false){
  if(fittings.blocked(x,z,y,r,planning))return false
  if(x>23.58&&x<27.22&&Math.abs(z-.39)<.27&&(y>1.6?x>25.21:x<25.59))return false
@@ -218,6 +224,7 @@ function frameLoop(ms){
  let dt=Math.min(.05,(ms-last)/1000);last=ms
  yaw+=((+!!keys.ArrowLeft)-(+!!keys.ArrowRight))*dt*1.65
  let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),r=(keys.KeyD?1:0)-(keys.KeyA?1:0)
+ f+=stick.forward;r+=stick.right
  let speed=(z< -7.95?1.04:base>0&&base<rise?1.14:keys.ShiftLeft?3.3:1.57)/Math.max(1,Math.hypot(f,r)),k=1-Math.exp(-dt*11)
  vx+=((r*Math.cos(yaw)-f*Math.sin(yaw))*speed-vx)*k
  vz+=((-f*Math.cos(yaw)-r*Math.sin(yaw))*speed-vz)*k
