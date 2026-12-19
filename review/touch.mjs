@@ -10,7 +10,7 @@ try{
  const frames=n=>page.evaluate(async n=>{for(let i=0;i<n;i++)await new Promise(requestAnimationFrame)},n)
  const pos=()=>page.evaluate(async()=>(await import('./main.js')).position())
  await page.goto((process.argv[2]||'http://127.0.0.1:8080/')+'?floor=2&x=18.41&z=9.56&a=3.78&p=-.125')
- await page.waitForFunction(()=>document.querySelector('#hint')?.textContent.includes('joystick'),null,{timeout:90000})
+ await page.waitForFunction(()=>document.querySelector('#stick')&&document.querySelector('#hint')?.textContent.toLowerCase().includes('joystick'),null,{timeout:90000})
  await frames(2)
  const pad=page.locator('#stick'),map=page.locator('#mapToggle')
  const box=await pad.boundingBox()
